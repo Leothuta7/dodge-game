@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DTI Motion Dodge Game</title>
+  <style>
+    body { 
+      margin: 0; 
+      background: #0d1117; 
+      color: #fff; 
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+      text-align: center; 
+    }
+    h2 { margin-top: 15px; font-weight: 600; color: #e6edf3; }
+    
+    #container { 
+      position: relative; 
+      width: 800px; 
+      height: 600px; 
+      margin: 10px auto; 
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+    
+    video { position: absolute; top: 0; left: 0; transform: scaleX(-1); }
+    canvas { position: absolute; top: 0; left: 0; cursor: pointer; }
+    
+    #ui { 
+      position: absolute; 
+      top: 15px; 
+      left: 20px; 
+      font-size: 22px; 
+      font-weight: bold; 
+      z-index: 10; 
+      color: #00ffcc;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+    }
+
+    /* Nickname Input Field Styling */
+    #nicknameInput {
+      position: absolute;
+      top: 260px;
+      left: 275px;
+      width: 250px;
+      padding: 10px 15px;
+      font-size: 18px;
+      font-weight: bold;
+      text-align: center;
+      border: 2px solid #00ffcc;
+      border-radius: 8px;
+      background: rgba(13, 17, 23, 0.9);
+      color: #ffffff;
+      outline: none;
+      z-index: 20;
+      box-sizing: border-box;
+    }
+    #nicknameInput::placeholder { color: #8b949e; font-weight: normal; }
+    #nicknameInput:focus { border-color: #ff0055; box-shadow: 0 0 10px rgba(255, 0, 85, 0.5); }
+  </style>
+
+  <!-- MediaPipe Libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/face_mesh.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+  <h2>DTI Dodge Game: เอียงหัวเพื่อหลบสิ่งกีดขวาง!</h2>
+
+  <div id="container">
+    <video id="webcam" width="800" height="600" autoplay playsinline></video>
+    <canvas id="gameCanvas" width="800" height="600"></canvas>
+    
+    <!-- Nickname Input -->
+    <input type="text" id="nicknameInput" placeholder="ใส่ชื่อของคุณที่นี่..." maxlength="12">
+    
+    <div id="ui">คะแนน: <span id="score">0</span></div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
